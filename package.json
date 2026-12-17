@@ -1,0 +1,6 @@
+{
+  "name": "webxr-quest3-hand-locomotion",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node --test tests/gestures.test.mjs" }
+}

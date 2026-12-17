@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#10151b">
+  <title>WebXR Quest 3 — Hand Locomotion</title>
+  <link rel="stylesheet" href="./css/style.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <main id="app">
+    <header class="topbar">
+      <div>
+        <div class="eyebrow">WEBXR / HAND TRACKING</div>
+        <h1>Field Navigation</h1>
+      </div>
+      <div class="scale-pill">1:70 <span>ARCHITECTURAL WALKTHROUGH</span></div>
+    </header>
+
+    <section class="workspace">
+      <div class="viewport-wrap">
+        <div id="viewport" aria-label="3D mimari sahne"></div>
+        <div class="viewport-label"><span class="live-dot"></span> VR VIEW PREVIEW</div>
+        <div class="preview-controls">
+          <button class="preview-button active" id="previewCameraBtn" type="button">Preview Camera: ON</button>
+          <button class="preview-button" id="resetViewBtn" type="button">Reset View</button>
+        </div>
+        <div class="preview-hint" id="previewHint">Drag to look around · WASD to move · This is the starting view for Enter VR</div>
+        <div class="preview-reticle" aria-hidden="true"></div>
+        <div class="vr-hud" id="vrHud">
+          <span id="vrHudMode">HAND TRACKING</span>
+          <strong id="vrHudGesture">HANDS NOT DETECTED</strong>
+        </div>
+      </div>
+
+      <aside class="panel">
+        <div class="panel-heading">
+          <div class="eyebrow">CONTROL DECK</div>
+          <h2>Navigation</h2>
+          <p>Pinch gestures control walking and turning.</p>
+        </div>
+
+        <div class="button-stack">
+          <button class="button primary" id="enterVrBtn" type="button">Enter VR <span>↗</span></button>
+          <button class="button" id="startCameraBtn" type="button">Start Camera</button>
+          <button class="button" id="stopCameraBtn" type="button" disabled>Stop Camera</button>
+          <button class="button subtle" id="resetBtn" type="button">Reset Position</button>
+        </div>
+
+        <div class="video-card">
+          <div class="video-head"><span>DESKTOP HAND CAMERA</span><span id="cameraState">OFF</span></div>
+          <div class="video-stage">
+            <video id="handVideo" playsinline muted></video>
+            <canvas id="handCanvas"></canvas>
+            <div class="video-placeholder" id="videoPlaceholder">Camera preview appears here</div>
+          </div>
+          <p class="privacy-note">Camera access starts only after you press Start Camera. Hand landmarks are processed locally in your browser.</p>
+        </div>
+
+        <div class="debug-card">
+          <div class="debug-title">LIVE DEBUG</div>
+          <div class="debug-grid">
+            <div><span>XR SESSION</span><strong id="xrState">INACTIVE</strong></div>
+            <div><span>HAND TRACKING</span><strong id="trackingState">WAITING</strong></div>
+            <div><span>ACTIVE HAND</span><strong id="activeHand">—</strong></div>
+            <div><span>ACTIVE PINCH</span><strong id="activePinch">NONE</strong></div>
+            <div><span>WALK SPEED</span><strong id="walkSpeed">0.00 m/s</strong></div>
+            <div><span>TURN SPEED</span><strong id="turnSpeed">0°/s</strong></div>
+            <div><span>SCALE</span><strong>1 : 70</strong></div>
+            <div><span>FPS</span><strong id="fpsValue">—</strong></div>
+          </div>
+          <div class="status-message" id="statusMessage" role="status">Desktop mode ready. Start Camera to enable hand controls.</div>
+        </div>
+
+        <div class="gesture-legend">
+          <div class="debug-title">GESTURE MAP</div>
+          <div class="gesture-row"><kbd>🤏</kbd><span>Thumb + index</span><b>WALK</b></div>
+          <div class="gesture-row"><kbd>🤏</kbd><span>Thumb + little</span><b>TURN RIGHT</b></div>
+          <div class="gesture-row"><kbd>🤏</kbd><span>Thumb + ring</span><b>TURN LEFT</b></div>
+          <div class="gesture-row"><kbd>—</kbd><span>Release all pinches</span><b>STOP</b></div>
+        </div>
+      </aside>
+    </section>
+    <footer>WebXR requires HTTPS. Quest 3 hand tracking availability depends on browser support and device permissions.</footer>
+  </main>
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
